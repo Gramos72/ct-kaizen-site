@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-width=1.0">
+  <title>CT Kaizen | Jiu-Jitsu & Boxe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* 15. Design System & CSS Variables */
+    :root {
+      --bg: #030303;
+      --bg-surface: rgba(255, 255, 255, 0.02);
+      --primary: #e61a24; /* Vermelho Kaizen */
+      --primary-hover: #ff2a35;
+      --primary-glow: rgba(230, 26, 36, 0.25);
+      --text-main: #ffffff;
+      --text-muted: #888888;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-light: rgba(255, 255, 255, 0.15);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 0.4s var(--ease);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 8. Background Premium (Grid & Noise) */
+    .bg-grid {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background-image: 
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at 50% 0%, black, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle at 50% 0%, black, transparent 70%);
+      z-index: -2; pointer-events: none;
+    }
+    .bg-glow {
+      position: fixed; top: -20vh; left: 50%; transform: translateX(-50%);
+      width: 60vw; height: 60vh;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+      z-index: -1; pointer-events: none; filter: blur(60px);
+    }
+
+    /* 12. Glassmorphism Nav */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(3, 3, 3, 0.6);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 5%; transition: var(--transition);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; color: var(--text-main);
+    }
+    .logo-text { font-weight: 900; font-size: 20px; }
+    
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: var(--transition); position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+    /* Active Navigation Indicator */
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -6px; left: 0; width: 0%; height: 2px;
+      background: var(--primary); transition: var(--transition);
+    }
+    .nav-links a.active::after { width: 100%; }
+
+    /* Botão Premium */
+    .btn {
+      background: var(--text-main); color: var(--bg);
+      padding: 12px 24px; border-radius: 100px; text-decoration: none;
+      font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+      transition: var(--transition); border: 1px solid transparent; cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 10px 30px var(--primary-glow);
+    }
+
+    /* 6. Scroll Reveal Base Classes */
+    .reveal { opacity: 0; transform: translateY(40px); transition: 1s var(--ease); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* --- SECTIONS --- */
+    section { padding: 120px 5%; position: relative; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding-top: 100px;
+    }
+    .hero-badge {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 32px; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hero-badge svg { fill: var(--primary); width: 12px; height: 12px; }
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 88px); font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.04em; margin-bottom: 24px; max-width: 1000px;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #fff 30%, #555 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px); color: var(--text-muted);
+      max-width: 600px; margin-bottom: 48px; line-height: 1.6;
+    }
+
+    /* 3. Blocos de Dados (KPIs) */
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px; padding: 0 5%; margin-top: -60px; position: relative; z-index: 10;
+    }
+    .metric-card {
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 40px 32px; border-radius: 16px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .metric-card:hover { border-color: var(--border-light); transform: translateY(-5px); }
+    .metric-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--primary), transparent);
+      opacity: 0; transition: var(--transition);
+    }
+    .metric-card:hover::before { opacity: 1; }
+    .metric-value { font-size: 48px; font-weight: 900; color: var(--text-main); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+    .metric-label { font-size: 14px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* 11. Sticky Sections & Asymmetric Grid */
+    .modalidades-container {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: start; max-width: 1200px; margin: 0 auto;
+    }
+    .sticky-left { position: sticky; top: 120px; }
+    .sticky-left h2 { font-size: 48px; font-weight: 900; margin-bottom: 24px; line-height: 1.1; letter-spacing: -1px; }
+    .sticky-left p { color: var(--text-muted); font-size: 18px; margin-bottom: 40px; }
+    
+    .scroll-right { display: flex; flex-direction: column; gap: 32px; }
+    
+    /* 7. Microinterações Cards */
+    .mod-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px; position: relative; overflow: hidden;
+      transition: var(--transition);
+    }
+    .mod-card:hover { border-color: var(--border-light); background: rgba(255,255,255,0.04); }
+    .mod-card svg { width: 48px; height: 48px; stroke: var(--primary); margin-bottom: 24px; stroke-width: 1.5; }
+    .mod-card h3 { font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+    .mod-card p { color: var(--text-muted); font-size: 16px; margin-bottom: 24px; }
+    .tag-list { display: flex; gap: 12px; flex-wrap: wrap; }
+    .tag { background: rgba(255,255,255,0.05); padding: 6px 16px; border-radius: 100px; font-size: 12px; font-weight: 600; color: #ccc; }
+
+    /* Bento Grid (Quebra de Ritmo) */
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .bento-item {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 40px; transition: var(--transition);
+    }
+    .bento-item:hover { border-color: var(--border-light); }
+    .bento-large { grid-column: span 2; background: linear-gradient(135deg, var(--bg-surface), rgba(230, 26, 36, 0.05)); }
+    .bento-item h4 { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+    .bento-item p { color: var(--text-muted); font-size: 15px; }
+
+    /* 4. Parallax CTA */
+    .cta-section {
+      text-align: center; padding: 160px 5%;
+      position: relative; overflow: hidden;
+    }
+    .cta-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none" stroke="rgba(230,26,36,0.1)" stroke-width="1"/></svg>');
+      z-index: -1; transform: translateY(0); transition: transform 0.1s linear;
+    }
+    .cta-section h2 { font-size: 56px; font-weight: 900; margin-bottom: 24px; letter-spacing: -2px; }
+    .cta-section p { color: var(--text-muted); font-size: 20px; margin-bottom: 48px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--text-muted); font-size: 14px;
+    }
+
+    /* 13. Responsividade Mobile First/Tablet */
+    @media (max-width: 900px) {
+      .modalidades-container { grid-template-columns: 1fr; gap: 40px; }
+      .sticky-left { position: relative; top: 0; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-large { grid-column: span 1; }
+      .nav-links { display: none; /* Simplificado para focar na conversão mobile */ }
+      .hero h1 { font-size: 48px; }
+      .cta-section h2 { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Backgrounds -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Nav -->
+  <nav id="navbar">
+    <a href="#" class="logo">
+      <span class="logo-text">CT KAIZEN</span>
+    </a>
+    <div class="nav-links">
+      <a href="#inicio" class="active">Início</a>
+      <a href="#modalidades">Modalidades</a>
+      <a href="#diferenciais">Diferenciais</a>
+    </div>
+    <a href="https://wa.me/5588920005674?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20aula%20experimental%20gratuita." class="btn btn-primary">Agendar Aula Grátis</a>
+  </nav>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="hero-badge reveal">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Jiu-Jitsu & Boxe em Natal
+    </div>
+    <h1 class="reveal reveal-delay-1"><span class="text-gradient">Domine sua mente.</span><br>Fortaleça seu corpo.</h1>
+    <p class="reveal reveal-delay-2">O CT Kaizen não é apenas uma academia. É um ambiente de disciplina e evolução para iniciantes e avançados. Dê o primeiro passo hoje.</p>
+    <div class="reveal reveal-delay-3" style="display: flex; gap: 16px;">
+      <a href="https://wa.me/5588920005674?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20aula%20experimental%20gratuita." class="btn btn-primary">
+        Começar Agora
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section id="metricas" style="padding-top: 0; padding-bottom: 60px;">
+    <div class="metrics">
+      <div class="metric-card reveal">
+        <div class="metric-value" data-target="2">0</div>
+        <div class="metric-label">Artes Marciais</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-1">
+        <div class="metric-value" data-target="100">0</div>
+        <div class="metric-label">% Foco Iniciantes</div>
+      </div>
+      <div class="metric-card reveal reveal-delay-2">
+        <div class="metric-value" data-target="365">0</div>
+        <div class="metric-label">Dias de Evolução</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modalidades (Sticky) -->
+  <section id="modalidades">
+    <div class="modalidades-container">
+      <div class="sticky-left reveal">
+        <span class="secao-tag">O que entregamos</span>
+        <h2>Escolha o seu<br>caminho.</h2>
+        <p>Desenvolvemos metodologias específicas para quem nunca pisou num tatame e para quem busca alto rendimento.</p>
+        <a href="https://wa.me/5588920005674?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20aula%20experimental%20gratuita." class="btn">Falar com a Recepção</a>
+      </div>
+      
+      <div class="scroll-right">
+        <!-- Card Jiu Jitsu -->
+        <div class="mod-card reveal reveal-delay-1">
+          <!-- SVG Icon Kimono/Grappling abstraction -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+          <h3>Jiu-Jitsu</h3>
+          <p>Defesa pessoal e alavancas. Aprenda a se defender utilizando técnica ao invés de força bruta num ambiente familiar e respeitoso.</p>
+          <div class="tag-list">
+            <span class="tag">Adulto</span>
+            <span class="tag">Kids (Anti-bullying)</span>
+            <span class="tag">Defesa Pessoal</span>
+          </div>
+        </div>
+
+        <!-- Card Boxe -->
+        <div class="mod-card reveal reveal-delay-2">
+          <!-- SVG Icon Glove abstraction -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M18 10v4a6 6 0 0 1-6 6H8a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4h10z"/><path d="M14 20v2"/><path d="M10 20v2"/></svg>
+          <h3>Boxe</h3>
+          <p>Condicionamento físico extremo, queima de calorias e alívio de estresse. Aulas dinâmicas focadas em técnica e movimentação.</p>
+          <div class="tag-list">
+            <span class="tag">Emagrecimento</span>
+            <span class="tag">Condicionamento</span>
+            <span class="tag">Iniciantes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais (Bento Grid) -->
+  <section id="diferenciais">
+    <span class="secao-tag reveal" style="text-align: center; margin-bottom: 40px;">Por que o Kaizen?</span>
+    <div class="bento-grid">
+      <div class="bento-item bento-large reveal">
+        <h4>Ambiente Seguro</h4>
+        <p>Diferente de academias antigas, não promovemos violência. Nosso CT é focado em evolução técnica, segurança e respeito mútuo.</p>
+      </div>
+      <div class="bento-item reveal reveal-delay-1">
+        <h4>Zero Experiência?</h4>
+        <p>Perfeito. 80% dos nossos alunos nunca haviam treinado antes. Comece no seu ritmo.</p>
+      </div>
+      <div class="bento-item reveal">
+        <h4>Professores Qualificados</h4>
+        <p>Mestres graduados e certificados ensinando a técnica pura.</p>
+      </div>
+      <div class="bento-item bento-large reveal reveal-delay-1">
+        <h4>Turmas Kids</h4>
+        <p>Sistema Anti-bullying focado em disciplina, respeito aos pais e desenvolvimento motor para crianças.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-bg" id="parallax-bg"></div>
+    <h2 class="reveal">Pronto para começar?</h2>
+    <p class="reveal reveal-delay-1">Agende agora sua primeira aula experimental gratuita. Vagas limitadas nas turmas de iniciantes.</p>
+    <a href="https://wa.me/5582920005674?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20aula%20experimental%20gratuita." class="btn btn-primary reveal reveal-delay-2" style="font-size: 18px; padding: 16px 32px;">
+      Agendar Aula pelo WhatsApp
+    </a>
+  </section>
+
+  <footer>
+    <div>© 2026 CT Kaizen. Todos os direitos reservados.</div>
+    <div>Desenvolvido por VURA.</div>
+  </footer>
+
+  <script>
+    // 6. Scroll Reveal Logic
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+
+    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      });
+    }, revealOptions);
+
+    revealElements.forEach(el => revealOnScroll.observe(el));
+
+    // 3. Number Counter Animation Logic
+    const counters = document.querySelectorAll('.metric-value');
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = +entry.target.getAttribute('data-target');
+          const duration = 2000; // 2 seconds
+          const increment = target / (duration / 16); // 60fps
+          
+          let current = 0;
+          const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+              entry.target.innerText = Math.ceil(current) + (target === 100 ? '%' : '');
+              requestAnimationFrame(updateCounter);
+            } else {
+              entry.target.innerText = target + (target === 100 ? '%' : (target > 50 ? '+' : ''));
+            }
+          };
+          updateCounter();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // 5. Active Navigation (Scroll Spy)
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 4. Parallax Effect Subtil no CTA
+    const parallaxBg = document.getElementById('parallax-bg');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      // Aplica parallax apenas se a seção cta estiver perto da tela para economizar processamento (Performance)
+      if (document.querySelector('.cta-section').offsetTop - window.innerHeight < scrolled) {
+        parallaxBg.style.transform = `translateY(${(scrolled * 0.15) - 300}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
